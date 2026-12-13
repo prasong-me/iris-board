@@ -1,0 +1,123 @@
+{
+ "columns": {
+  "queued": [
+   {
+    "id": "W-1041",
+    "title": "Auth: session rotation",
+    "column": "queued",
+    "status": "CREATED",
+    "current_step": 1,
+    "steps_passed": [],
+    "attempts": 0,
+    "errors": 0,
+    "checkpoints": 0,
+    "updated_at": "2026-12-14T03:10:00Z",
+    "steps": []
+   },
+   {
+    "id": "W-1042",
+    "title": "Billing: proration edge cases",
+    "column": "queued",
+    "status": "CREATED",
+    "current_step": 1,
+    "steps_passed": [],
+    "attempts": 0,
+    "errors": 0,
+    "checkpoints": 0,
+    "updated_at": "2026-12-14T03:22:00Z",
+    "steps": []
+   }
+  ],
+  "running": [
+   {
+    "id": "W-1038",
+    "title": "Search: typo tolerance",
+    "column": "running",
+    "status": "WORKING",
+    "current_step": 3,
+    "steps_passed": [
+     1,
+     2
+    ],
+    "attempts": 4,
+    "errors": 1,
+    "checkpoints": 2,
+    "updated_at": "2026-12-14T04:01:00Z",
+    "steps": []
+   }
+  ],
+  "blocked": [
+   {
+    "id": "W-1033",
+    "title": "Export: 10k row CSV",
+    "column": "blocked",
+    "status": "FAILED",
+    "current_step": 4,
+    "steps_passed": [
+     1,
+     2
+    ],
+    "attempts": 7,
+    "errors": 3,
+    "checkpoints": 2,
+    "updated_at": "2026-12-14T02:40:00Z",
+    "steps": []
+   }
+  ],
+  "done": [
+   {
+    "id": "W-1029",
+    "title": "Onboarding: email verify",
+    "column": "done",
+    "status": "PASSED",
+    "current_step": 5,
+    "steps_passed": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "attempts": 9,
+    "errors": 0,
+    "checkpoints": 5,
+    "updated_at": "2026-12-13T21:15:00Z",
+    "steps": []
+   }
+  ]
+ },
+ "step_definitions": {
+  "1": {
+   "name": "Concept",
+   "input": "evidence/source",
+   "output": "goal_and_conditions"
+  },
+  "2": {
+   "name": "Design",
+   "input": "verified_step_1",
+   "output": "actionable_design"
+  },
+  "3": {
+   "name": "Execute",
+   "input": "verified_step_2",
+   "output": "actual_result"
+  },
+  "4": {
+   "name": "Deliver",
+   "input": "verified_step_3",
+   "output": "verified_delivery"
+  },
+  "5": {
+   "name": "Verify on ChatGPT workspace",
+   "input": "delivered_step_4",
+   "output": "chatgpt_workspace_verified"
+  }
+ },
+ "counts": {
+  "queued": 2,
+  "running": 1,
+  "blocked": 1,
+  "done": 1
+ },
+ "demo": true
+}
