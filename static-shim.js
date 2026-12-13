@@ -49,6 +49,10 @@
       }
     }
 
+    if (path === '/health' && method === 'GET') {
+      return jsonResponse({ status: 'ok', db: 'snapshot', chat: 'not_configured' });
+    }
+
     if (path.startsWith('/api/chat')) {
       return { ok: false, status: 501, body: null, text: async () => 'static-preview' };
     }
