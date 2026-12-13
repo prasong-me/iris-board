@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRIS Workspace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ======================= title bar ======================= -->
+<header class="titlebar">
+  <div class="tb-left">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 2v20M3 6.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg>
+    </div>
+    <div class="menubar" role="menubar">
+      <button class="menu-item" data-menu="file">File</button>
+      <button class="menu-item" data-menu="edit">Edit</button>
+      <button class="menu-item" data-menu="view">View</button>
+      <button class="menu-item" data-menu="run">Run</button>
+      <button class="menu-item" data-menu="help">Help</button>
+    </div>
+  </div>
+  <button class="command-center" id="commandCenter">
+    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span id="ccLabel">IRIS Board — workspace</span>
+  </button>
+  <div class="tb-right">
+    <div class="health" id="health" title="Runtime health">connecting…</div>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- ======================= activity bar ======================= -->
+  <nav class="activitybar" role="navigation" aria-label="Primary">
+    <button class="act is-active" data-view="explorer" title="Explorer" aria-label="Explorer">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 3h9l5 5v13H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="act" data-view="search" title="Search" aria-label="Search">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <button class="act" data-view="steps" title="Worksteps" aria-label="Worksteps">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h4v4H4zM10 13h4v4h-4zM16 4h4v4h-4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h4v5M14 15h3V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <button class="act" data-view="assistant" title="Assistant" aria-label="Assistant">
+      <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3.5" y="5" width="17" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11.5" r="1.4" fill="currentColor"/><circle cx="15" cy="11.5" r="1.4" fill="currentColor"/><path d="M9.5 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="act-spacer"></div>
+    <button class="act" data-view="settings" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+
+  <!-- ======================= side bar ======================= -->
+  <aside class="sidebar" id="sidebar">
+    <!-- explorer -->
+    <section class="view is-active" id="view-explorer">
+      <div class="view-head">
+        <span>Explorer</span>
+        <div class="view-actions">
+          <button class="icon-btn" id="newWorkBtn" title="New work unit">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-btn" id="refreshBtn" title="Refresh">
+            <svg viewBox="0 0 16 16" width="14" height="14"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.5V6h-3.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="tree" id="tree"></div>
+      <div class="view-foot" id="treeFoot"></div>
+    </section>
+
+    <!-- search -->
+    <section class="view" id="view-search">
+      <div class="view-head"><span>Search</span></div>
+      <div class="view-body">
+        <input class="field" id="searchInput" placeholder="Filter work units by title or id" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </section>
+
+    <!-- worksteps -->
+    <section class="view" id="view-steps">
+      <div class="view-head"><span>Worksteps</span></div>
+      <div class="view-body" id="stepsView">
+        <p class="hint">Open a work unit to see its five gated steps.</p>
+      </div>
+    </section>
+
+    <!-- assistant -->
+    <section class="view" id="view-assistant">
+      <div class="view-head"><span>Assistant</span></div>
+      <div class="view-body">
+        <p class="hint">The assistant lives in the panel on the right. Press <kbd>Ctrl</kbd>+<kbd>B</kbd> to toggle the side bar, or click the robot icon to focus the panel.</p>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section class="view" id="view-settings">
+      <div class="view-head"><span>Settings</span></div>
+      <div class="view-body">
+        <div class="setting"><span>Density</span><select class="field" id="densitySel"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+        <div class="setting"><span>Auto-refresh board</span><select class="field" id="autoRefreshSel"><option value="off">Off</option><option value="10">Every 10s</option><option value="30">Every 30s</option></select></div>
+        <p class="hint" style="margin-top:14px">Settings are stored in this browser only.</p>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ======================= main area ======================= -->
+  <main class="main">
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div class="editor" id="editor">
+      <!-- welcome tab -->
+      <section class="pane is-active" data-pane="welcome" id="pane-welcome">
+        <div class="welcome">
+          <div class="welcome-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="56" height="56"><path d="M3 6.5 12 2l9 4.5v11L12 22l-9-4.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 2v20M3 6.5l9 4.5 9-4.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/></svg>
+          </div>
+          <h1>IRIS Workspace</h1>
+          <p class="welcome-sub">Five gated worksteps, one board, one assistant.</p>
+
+          <div class="welcome-grid">
+            <div class="wcard">
+              <h2>Start</h2>
+              <button class="link" id="wNewWork">New work unit…</button>
+              <button class="link" id="wOpenBoard">Open board</button>
+              <button class="link" id="wOpenFirst">Open most recent work</button>
+            </div>
+            <div class="wcard">
+              <h2>Recent</h2>
+              <div id="welcomeRecent" class="recent-list"><p class="hint">No work units yet.</p></div>
+            </div>
+            <div class="wcard">
+              <h2>Walkthroughs</h2>
+              <button class="link" id="wTour">How the five gates work</button>
+              <button class="link" id="wKeys">Keyboard shortcuts</button>
+              <button class="link" id="wAssistant">Ask the assistant</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- board tab -->
+      <section class="pane" data-pane="board" id="pane-board">
+        <div class="board">
+          <div class="board-head">
+            <h2>Work board</h2>
+            <p class="muted" id="boardSummary">Loading…</p>
+          </div>
+          <div class="columns" id="columns"></div>
+        </div>
+      </section>
+
+      <!-- work unit tab -->
+      <section class="pane" data-pane="work" id="pane-work">
+        <div class="workpane" id="workpane"></div>
+      </section>
+
+      <!-- guide tab -->
+      <section class="pane" data-pane="guide" id="pane-guide">
+        <div class="doc">
+          <h1>How the five gates work</h1>
+          <p>Every work unit moves through five steps. A step only passes when what you write as <strong>actual</strong> matches what you declared as <strong>expected</strong>. Nothing advances by clicking "next".</p>
+          <table>
+            <thead><tr><th>#</th><th>Step</th><th>Input</th><th>Output</th></tr></thead>
+            <tbody id="guideTable"></tbody>
+          </table>
+          <h2>What the board refuses</h2>
+          <ul>
+            <li>Running step <em>n</em> before step <em>n−1</em> has passed → <code>422</code></li>
+            <li>Expected ≠ actual → <code>409</code>, with the error and a checkpoint retained</li>
+            <li>Final verification before all five pass → <code>422</code></li>
+          </ul>
+          <h2>What the assistant can and cannot do</h2>
+          <p>The assistant reads the work unit you have open and can explain the next step. It cannot advance a step — only you can, by providing a matching expected/actual pair.</p>
+        </div>
+      </section>
+
+      <!-- shortcuts tab -->
+      <section class="pane" data-pane="keys" id="pane-keys">
+        <div class="doc">
+          <h1>Keyboard shortcuts</h1>
+          <table>
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td>Command palette</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Toggle side bar</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td><td>Toggle assistant panel</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Close current tab</td></tr>
+              <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Send message to assistant</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Close palette or dialog</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ======================= assistant panel ======================= -->
+  <aside class="panel" id="panel" aria-label="Assistant">
+    <div class="panel-head">
+      <span>Assistant</span>
+      <div class="panel-actions">
+        <button class="icon-btn" id="clearChatBtn" title="Clear conversation">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 4h10M6.5 4V2.8h3V4M4.5 4l.7 9h5.6l.7-9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="closePanelBtn" title="Close panel">
+          <svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ctx" id="ctxChip">No work unit open</div>
+    <div class="thread" id="thread">
+      <div class="msg from-ai">
+        <div class="who">IRIS</div>
+        <div class="bubble">Ask me about the open work unit, the next step, or what would make a step pass. I only see the work unit you have open — I cannot advance a step for you.</div>
+      </div>
+    </div>
+    <form class="composer" id="chatForm">
+      <textarea id="chatInput" rows="2" placeholder="Ask about this work…  (Ctrl+Enter to send)"></textarea>
+      <div class="composer-row">
+        <span class="hint" id="chatHint"></span>
+        <button class="btn primary" type="submit" id="sendBtn">Send</button>
+      </div>
+    </form>
+  </aside>
+</div>
+
+<!-- ======================= status bar ======================= -->
+<footer class="statusbar">
+  <div class="sb-left">
+    <button class="sb-item" id="sbBranch">
+      <svg viewBox="0 0 16 16" width="12" height="12"><path d="M5 3v10M5 8h4a2 2 0 0 0 2-2V3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5" cy="3" r="1.6" fill="currentColor"/><circle cx="5" cy="13" r="1.6" fill="currentColor"/><circle cx="11" cy="3" r="1.6" fill="currentColor"/></svg>
+      <span id="sbBranchText">main</span>
+    </button>
+    <button class="sb-item" id="sbProblems">0 problems</button>
+    <button class="sb-item" id="sbBoard">0 work units</button>
+  </div>
+  <div class="sb-right">
+    <span class="sb-item" id="sbStep">step —/5</span>
+    <span class="sb-item" id="sbLang">IRIS</span>
+    <span class="sb-item" id="sbClock"></span>
+  </div>
+</footer>
+
+<!-- ======================= command palette ======================= -->
+<div class="overlay" id="palette" hidden>
+  <div class="palette" role="dialog" aria-label="Command palette">
+    <input id="paletteInput" placeholder="Type a command…" autocomplete="off">
+    <div class="palette-list" id="paletteList"></div>
+  </div>
+</div>
+
+<!-- ======================= new work dialog ======================= -->
+<div class="overlay" id="newWorkDialog" hidden>
+  <form class="modal" id="newWorkForm">
+    <h2>New work unit</h2>
+    <label>Work ID
+      <input class="field" id="workId" required maxlength="64" pattern="[A-Za-z0-9._\-]+" placeholder="work-001">
+    </label>
+    <label>Title
+      <input class="field" id="workTitle" required maxlength="200" placeholder="Ship the invoice flow">
+    </label>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="cancelWork">Cancel</button>
+      <button class="btn primary" type="submit" id="createBtn">Create</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
