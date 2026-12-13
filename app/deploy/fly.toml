@@ -1,0 +1,30 @@
+# fly.io deployment for the LIVE IRIS Board (writes + chat enabled)
+#   fly launch --no-deploy --copy-config --name iris-board
+#   fly secrets set OPENAI_API_KEY=sk-... IRIS_BOARD_ORIGINS=https://your.site
+#   fly deploy
+app = "iris-board"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8140"
+
+[http_service]
+  internal_port = 8140
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "3s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

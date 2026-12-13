@@ -1,0 +1,14 @@
+# Render blueprint for the LIVE IRIS Board
+#   Render Dashboard -> New -> Blueprint -> point at this repo
+services:
+  - type: web
+    name: iris-board
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false          # set in the dashboard, never committed
+      - key: IRIS_BOARD_ORIGINS
+        value: "*"           # tighten to your exact origin in production
